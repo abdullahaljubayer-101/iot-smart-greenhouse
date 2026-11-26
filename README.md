@@ -1,4 +1,4 @@
-# 🌱 Smart Greenhouse Control
+# 🌱 IoT Smart Greenhouse
 
 ![Arduino](https://img.shields.io/badge/Arduino%20Uno-00878F?style=flat-square&logo=arduino&logoColor=white)
 ![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
