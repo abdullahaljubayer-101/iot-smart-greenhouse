@@ -1,0 +1,32 @@
+#simulation { max-width: 860px; margin: 0 auto; padding: 20px 20px 0; }
+#demoNote { margin-bottom: 14px; color: var(--soft); }
+#scene { display: block; width: 100%; border: 1px solid var(--line); border-radius: 14px; }
+.sky { fill: #dcedf2; transition: fill 0.6s; }
+.sun { fill: #f5b52e; transition: opacity 0.6s; }
+.ground { fill: #b7a27c; }
+.glass { fill: #f7fbf5; opacity: 0.75; }
+.frame { fill: none; stroke: #3f5146; stroke-width: 4; stroke-linejoin: round; }
+.soil { fill: #59402b; transition: fill 1s; }
+.plants { fill: #3f9150; stroke: #2b6d39; stroke-width: 4; stroke-linecap: round; transition: fill 1s; }
+.shade { fill: #c65f35; opacity: 0; transform: translateY(-16px); transition: opacity 0.6s, transform 0.6s; }
+.rain, .gas, .drops { opacity: 0; transition: opacity 0.4s; }
+.gas { fill: #8a8f3c; }
+.raining .sky { fill: #aebfc6; }
+.raining .sun { opacity: 0.15; }
+.raining .rain, .pump-on .drops { opacity: 1; }
+.gas-leak .gas { opacity: 0.6; }
+.dry .soil { fill: #a98a63; }
+.dry .plants { fill: #a5a345; }
+.shade-out .shade { opacity: 1; transform: none; }
+.fan-on .blades { animation: spin 0.7s linear infinite; }
+.pump-on .drops { animation: drip 0.9s ease-in infinite; }
+.weather { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; margin-top: 14px; }
+.slider { display: grid; grid-template-columns: 1fr auto; flex: 1 1 260px; }
+.slider input { grid-column: 1 / -1; width: 100%; min-height: 28px; accent-color: var(--leaf); }
+.switch { display: flex; align-items: center; gap: 8px; min-height: 44px; }
+.switch input { width: 20px; height: 20px; accent-color: var(--leaf); }
+.weather button { min-height: 44px; padding: 0 16px; border: 1px solid var(--leaf); border-radius: 10px; background: #fff; color: var(--leaf); font: inherit; cursor: pointer; }
+.weather :focus-visible { outline: 3px solid #f0a202; outline-offset: 2px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes drip { from { transform: translateY(-6px); } to { transform: translateY(26px); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .fan-on .blades, .pump-on .drops { animation: none; } }

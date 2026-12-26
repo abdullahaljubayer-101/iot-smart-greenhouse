@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="system-ui, -apple-system, Segoe UI, sans-serif" role="img" aria-label="Which part goes to which pin">
+<rect width="960" height="560" rx="16" fill="#eef3ea"/>
+<rect x="370" y="30" width="220" height="330" rx="10" fill="#1f6b3a" stroke="#1f6b3a" stroke-width="2"/>
+<text x="480.0" y="201.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20"></text>
+<text x="480" y="240" text-anchor="middle" font-size="22" font-weight="700" fill="#fff">Arduino Uno</text><text x="480" y="264" text-anchor="middle" font-size="14" fill="#fff" opacity=".85">sensors and motors</text>
+<rect x="30" y="34" width="220" height="54" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="140.0" y="58.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">DHT11</text>
+<text x="140.0" y="79.0" text-anchor="middle" font-size="14" fill="#1c2a20" opacity=".75">temperature, humidity</text>
+<path d="M250 61H370" stroke="#4f9cc9" stroke-width="4" fill="none"/>
+<text x="382" y="66" font-size="15" font-weight="600" fill="#fff">D2</text>
+<rect x="30" y="100" width="220" height="54" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="140.0" y="133.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">Soil sensor</text>
+<path d="M250 127H370" stroke="#4f9cc9" stroke-width="4" fill="none"/>
+<text x="382" y="132" font-size="15" font-weight="600" fill="#fff">A0</text>
+<rect x="30" y="166" width="220" height="54" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="140.0" y="199.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">Rain sensor</text>
+<path d="M250 193H370" stroke="#4f9cc9" stroke-width="4" fill="none"/>
+<text x="382" y="198" font-size="15" font-weight="600" fill="#fff">A1</text>
+<rect x="30" y="232" width="220" height="54" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="140.0" y="265.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">Water level sensor</text>
+<path d="M250 259H370" stroke="#4f9cc9" stroke-width="4" fill="none"/>
+<text x="382" y="264" font-size="15" font-weight="600" fill="#fff">A2</text>
+<rect x="30" y="298" width="220" height="54" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="140.0" y="331.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">Gas sensor</text>
+<path d="M250 325H370" stroke="#4f9cc9" stroke-width="4" fill="none"/>
+<text x="382" y="330" font-size="15" font-weight="600" fill="#fff">A3</text>
+<rect x="710" y="60" width="220" height="60" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="820.0" y="87.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">L298N motor driver</text>
+<text x="820.0" y="108.0" text-anchor="middle" font-size="14" fill="#1c2a20" opacity=".75">IN1, IN2: fan</text>
+<path d="M590 90H710" stroke="#c65f35" stroke-width="4" fill="none"/>
+<text x="578" y="95" text-anchor="end" font-size="15" font-weight="600" fill="#fff">D4, D5</text>
+<rect x="710" y="160" width="220" height="60" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="820.0" y="187.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">L298N motor driver</text>
+<text x="820.0" y="208.0" text-anchor="middle" font-size="14" fill="#1c2a20" opacity=".75">IN3, IN4: pump</text>
+<path d="M590 190H710" stroke="#c65f35" stroke-width="4" fill="none"/>
+<text x="578" y="195" text-anchor="end" font-size="15" font-weight="600" fill="#fff">D6, D7</text>
+<rect x="710" y="260" width="220" height="60" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="820.0" y="287.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">Servo</text>
+<text x="820.0" y="308.0" text-anchor="middle" font-size="14" fill="#1c2a20" opacity=".75">moves the shade</text>
+<path d="M590 290H710" stroke="#c65f35" stroke-width="4" fill="none"/>
+<text x="578" y="295" text-anchor="end" font-size="15" font-weight="600" fill="#fff">D9</text>
+<rect x="370" y="440" width="220" height="90" rx="10" fill="#28405f" stroke="#28405f" stroke-width="2"/>
+<text x="480.0" y="482.0" text-anchor="middle" font-size="17" font-weight="600" fill="#fff">ESP32</text>
+<text x="480.0" y="503.0" text-anchor="middle" font-size="14" fill="#fff" opacity=".75">Wi-Fi and web page</text>
+<rect x="710" y="455" width="220" height="60" rx="10" fill="#fff" stroke="#c3d0c0" stroke-width="2"/>
+<text x="820.0" y="482.0" text-anchor="middle" font-size="17" font-weight="600" fill="#1c2a20">OLED screen</text>
+<text x="820.0" y="503.0" text-anchor="middle" font-size="14" fill="#1c2a20" opacity=".75">SSD1306, 128 x 64</text>
+<path d="M590 485H710" stroke="#7a5ea8" stroke-width="4" fill="none"/>
+<path d="M450 360V440M480 360V440M510 360V440" stroke="#7a5ea8" stroke-width="4"/>
+<text x="528" y="388" font-size="15" fill="#1c2a20">A4 to 21 (SDA), A5 to 22 (SCL), GND to GND</text><text x="528" y="410" font-size="14" fill="#5b6b60">through a 5 V to 3.3 V level converter</text>
+<text x="604" y="474" font-size="14" fill="#1c2a20">SDA 21, SCL 22</text>
+<text x="30" y="440" font-size="15" fill="#1c2a20">Sensors: 5 V and GND from the Uno.</text><text x="30" y="464" font-size="15" fill="#1c2a20">Motors and servo: their own supply,</text><text x="30" y="488" font-size="15" fill="#1c2a20">with GND joined to the Uno.</text></svg>

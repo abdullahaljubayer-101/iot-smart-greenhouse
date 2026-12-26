@@ -1,0 +1,25 @@
+<section id="simulation" aria-label="Simulated greenhouse">
+<p id="demoNote"><b>Live demo.</b> This greenhouse is simulated in your browser. The dashboard is the same page the ESP32 shows on your phone.</p>
+<svg id="scene" viewBox="0 0 520 350" role="img" aria-label="Greenhouse with a fan, a water tank, a shade and three plants">
+<rect class="sky" width="520" height="350"/>
+<circle class="sun" cx="452" cy="58" r="26"/>
+<g class="rain" stroke="#4f8fb8" stroke-width="3" stroke-linecap="round"><path d="M60 24l-6 18M150 14l-6 18M250 30l-6 18M340 12l-6 18M430 34l-6 18M490 90l-6 18M22 96l-6 18"/></g>
+<rect class="ground" y="316" width="520" height="34"/>
+<path class="glass" d="M110 316V150L260 74l150 76v166z"/>
+<g class="frame"><path d="M110 316V150L260 74l150 76v166M110 150h300M210 316V100M310 316V100"/></g>
+<g class="shade"><path d="M96 150L260 66l164 84-10 14L260 86 106 164z"/></g>
+<g class="gas"><circle cx="180" cy="196" r="13"/><circle cx="202" cy="186" r="17"/><circle cx="226" cy="198" r="12"/></g>
+<g class="fan" transform="translate(372 196)"><circle r="27" fill="#fff" stroke="#3f5146" stroke-width="4"/><g class="blades" fill="#3f5146"><path d="M0 0C-9-9-7-21 0-22 7-21 9-9 0 0z"/><path d="M0 0C-9-9-7-21 0-22 7-21 9-9 0 0z" transform="rotate(120)"/><path d="M0 0C-9-9-7-21 0-22 7-21 9-9 0 0z" transform="rotate(240)"/><circle r="4"/></g></g>
+<path class="soil" d="M126 292h268v24H126z"/>
+<g class="plants"><path d="M165 292v-52M165 268c-22 2-28-14-28-22 16-2 28 6 28 22zM165 254c20 0 26-14 26-22-16 0-26 8-26 22z"/><path d="M260 292v-68M260 262c-24 2-30-16-30-24 18-2 30 6 30 24zM260 244c22 0 28-16 28-24-18 0-28 8-28 24z"/><path d="M345 292v-44M345 272c-20 2-26-12-26-20 14-2 26 6 26 20zM345 262c18 0 24-12 24-20-14 0-24 8-24 20z"/></g>
+<g class="tank"><rect x="30" y="238" width="56" height="78" rx="4" fill="#fff" stroke="#3f5146" stroke-width="4"/><rect id="tankWater" x="32" y="260" width="52" height="54" fill="#4f9cc9"/><path d="M86 300h30v-44h234" fill="none" stroke="#3f5146" stroke-width="4"/></g>
+<g class="drops" fill="#4f9cc9"><circle cx="190" cy="264" r="4"/><circle cx="236" cy="264" r="4"/><circle cx="296" cy="264" r="4"/><circle cx="332" cy="264" r="4"/></g>
+</svg>
+<div class="weather">
+<label class="slider" for="outside"><span>Temperature outside</span><output id="outsideValue" for="outside">24 °C</output><input id="outside" type="range" min="5" max="42" value="24"></label>
+<label class="switch"><input id="rainSwitch" type="checkbox"> Rain</label>
+<label class="switch"><input id="gasSwitch" type="checkbox"> Gas leak</label>
+<button id="dryButton" type="button">Dry out the soil</button>
+<button id="tankButton" type="button">Fill the tank</button>
+</div>
+</section>

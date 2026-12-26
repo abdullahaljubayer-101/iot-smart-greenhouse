@@ -1,0 +1,43 @@
+name: Check the code and publish the demo
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: cmp field-controller/message.h web-controller/message.h
+      - run: cp web-controller/wifi_settings.example.h web-controller/wifi_settings.h
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install the boards and libraries
+        run: |
+          arduino-cli config init --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install arduino:avr esp32:esp32
+          arduino-cli lib install "DHT sensor library" Servo "Adafruit GFX Library" "Adafruit SSD1306" "ESP Async WebServer" "Async TCP"
+      - run: arduino-cli compile --warnings all -b arduino:avr:uno field-controller
+      - run: arduino-cli compile --warnings all -b esp32:esp32:esp32 web-controller
+
+  demo:
+    needs: compile
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - run: node demo/build.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: demo/site
+      - id: pages
+        uses: actions/deploy-pages@v5

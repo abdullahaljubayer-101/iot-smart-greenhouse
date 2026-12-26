@@ -1,7 +1,10 @@
-# Build output
-build/
+# Your Wi-Fi password
+web-controller/wifi_settings.h
+
+# The built demo page
+demo/site/
 
 # OS / editor files
 .DS_Store
-Thumbs.db
 .vscode/
+build/

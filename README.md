@@ -1,66 +1,78 @@
 # 🌱 IoT Smart Greenhouse
 
-![Arduino](https://img.shields.io/badge/Arduino%20Uno-00878F?style=flat-square&logo=arduino&logoColor=white)
-![ESP32](https://img.shields.io/badge/ESP32-E7352C?style=flat-square&logo=espressif&logoColor=white)
-![C++](https://img.shields.io/badge/C++-00599C?style=flat-square&logo=cplusplus&logoColor=white)
-![I2C](https://img.shields.io/badge/Protocol-I2C-blueviolet?style=flat-square)
+<p>
+  <img alt="Arduino" src="https://img.shields.io/badge/Arduino%20Uno-00878F?style=for-the-badge&logo=arduino&logoColor=white">
+  <img alt="ESP32" src="https://img.shields.io/badge/ESP32-E7352C?style=for-the-badge&logo=espressif&logoColor=white">
+  <img alt="C++" src="https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=cplusplus&logoColor=white">
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-3FB950?style=for-the-badge">
+</p>
 
-An IoT greenhouse system that **monitors the environment and reacts on its own**. It turns on a fan when it gets too hot, waters the plants when the soil is dry, and lets you watch and control everything from your phone over Wi-Fi. 🌿📱
+A greenhouse that looks after its plants. It waters dry soil, starts a fan when it gets too hot, and lets you watch and control it from your phone.
 
-The system uses **two boards that talk over I2C**: an Arduino Uno handles the sensors and motors, and an ESP32 handles Wi-Fi, the web dashboard and an OLED screen.
+### 🔗 [Try the live demo](https://abdullahaljubayer-101.github.io/iot-smart-greenhouse/)
 
----
+The demo greenhouse is simulated in your browser, so you can play with it without any hardware. The dashboard is the real one.
 
-## ✨ Features
+![A simulated greenhouse above the dashboard, on a hot day with dry soil](screenshots/dashboard.png)
 
-- 🌡️ **Live sensor readings**: temperature, humidity, soil moisture, rain, water level and gas
-- 🤖 **Automatic control**
-  - 🌀 Fan turns **on** when temperature goes above **30 °C** or gas goes above the threshold
-  - 💧 Pump turns **on** when soil moisture drops below **40%**
-- 📱 **Web dashboard** hosted on the ESP32 that refreshes on its own
-- 🎛️ **Manual control** from the dashboard: fan on/off, pump on/off, shade deploy/retract
-- 🖥️ **OLED display** on the ESP32 showing the current readings and fan/pump status
+## ✨ What it does
+
+- 🌡️ Shows temperature, humidity, soil moisture, rain, water level and gas
+- 🌀 Starts the fan above 30 °C or when there is too much gas
+- 💧 Starts the pump when the soil is below 40 %
+- ⛱️ Covers the plants with a shade when you ask it to
+- 🎛️ On and Off stay as you set them until you press **Auto**
+- 🖥️ Shows the same numbers on a small screen inside the greenhouse
 
 ## 🧠 How it works
 
-```text
- ┌──────────────────────┐        I2C         ┌──────────────────────────┐
- │     Arduino Uno       │ ◄────────────────► │          ESP32            │
- │  (slave, address 8)   │   sensor struct →  │  (master)                 │
- │                       │   ← commands       │                           │
- │ DHT11, soil, rain,    │                    │ Wi-Fi + async web server  │
- │ water level, gas      │                    │ SSD1306 OLED display      │
- │ L298N → fan + pump    │                    │ Dashboard: /, /data,      │
- │ Servo → shade         │                    │            /control       │
- └──────────────────────┘                    └──────────────────────────┘
+Two small computers share the work. The **Arduino Uno** reads the sensors and runs the motors. The **ESP32** connects to Wi-Fi and shows the web page. If the Wi-Fi stops, the Uno keeps looking after the plants.
+
+![Which part goes to which pin](wiring.svg)
+
+## 🚀 Build your own
+
+**Only the demo:** install [Node.js](https://nodejs.org), then run this and open `demo/site/index.html`.
+
+```bash
+node demo/build.mjs
 ```
 
-- The **Uno** reads every sensor every 2 seconds, runs the automatic fan/pump logic and sends everything to the ESP32 as one struct.
-- The **ESP32** shows the data on the OLED and serves a web page. The page fetches `/data` (JSON) and sends commands to `/control?cmd=...`.
+**With the hardware:**
 
-### 🎮 Commands
+1. Connect the parts as in the picture above.
+2. In the [Arduino IDE](https://www.arduino.cc/en/software), add ESP32 board support and install these libraries: `DHT sensor library`, `Servo`, `Adafruit GFX Library`, `Adafruit SSD1306`, `ESP Async WebServer`, `Async TCP`.
+3. Upload `field-controller` to the Uno.
+4. In `web-controller`, copy `wifi_settings.example.h` to `wifi_settings.h` and write your Wi-Fi name and password in it.
+5. Upload `web-controller` to the ESP32. The Serial Monitor (115200) shows the address to open on your phone.
 
-| Command | Action |
-| :-----: | ------ |
-| `F` / `f` | Fan on / off |
-| `P` / `p` | Pump on / off |
-| `S` / `s` | Shade deployed / retracted |
+> [!TIP]
+> Every gas and soil sensor is a little different. You can change the limits at the top of `field-controller.ino`.
 
-## 🔌 Hardware
+> [!NOTE]
+> Anyone on the same Wi-Fi can open the dashboard, so keep it on your home network.
 
-`Arduino Uno` · `ESP32` · `DHT11` · `Soil moisture sensor` · `Rain sensor` · `Water level sensor` · `Gas sensor` · `L298N motor driver` · `DC fan + water pump` · `Servo` · `SSD1306 OLED (128×64)`
+## 📂 What's inside
 
-## 🚀 Setup
+```text
+iot-smart-greenhouse/
+├── field-controller/   # Arduino Uno: sensors, fan, pump and shade
+├── web-controller/     # ESP32: Wi-Fi, dashboard and small screen
+├── demo/               # the simulated greenhouse
+└── wiring.svg
+```
 
-1. Upload `uno.ino` to the **Arduino Uno**.
-2. In `esp32.ino`, set your Wi-Fi `ssid` and `password`, then upload it to the **ESP32**.
-3. Connect the two boards over I2C (SDA ↔ SDA, SCL ↔ SCL, common GND).
-4. Open the Serial Monitor on the ESP32 to get its IP address, then open that IP in your browser. 🌐
+## 👥 Team
 
-**Libraries needed:** `DHT`, `Servo`, `ESPAsyncWebServer`, `AsyncTCP`, `Adafruit GFX`, `Adafruit SSD1306`
+- **Abdullah Al Jubayer** (team leader)
+- **Tansim Zannat Ridita**
+- **Manzil Mahim**
+- **Fahad Bin Romel**
 
-> 🔧 The gas threshold (`GAS_THRESHOLD = 400`) should be calibrated for your sensor.
+## 📄 License
+
+[MIT](LICENSE). You are free to use, change and share this code.
 
 ---
 
-Made by **Abdullah Al Jubayer** · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)
+Made by **Abdullah Al Jubayer** and team · [GitHub](https://github.com/abdullahaljubayer-101) · [Portfolio](https://abdullahaljubayer.com)
