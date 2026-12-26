@@ -7,6 +7,7 @@ const char DASHBOARD[] PROGMEM = R"html(<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Greenhouse</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 29V15M16 20C7 21 4 14 4 9c8-1 12 4 12 11zM16 16c8 0 12-6 12-11-8 0-12 4-12 11z' fill='%233f9150' stroke='%231f6b3a' stroke-width='2'/></svg>">
 <style>
 :root { --leaf: #1f6b3a; --ink: #1c2a20; --soft: #5b6b60; --line: #d5dfd2; --warn: #b3400b; }
 * { box-sizing: border-box; margin: 0; }
